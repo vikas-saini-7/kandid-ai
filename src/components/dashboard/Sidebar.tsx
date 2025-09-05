@@ -1,4 +1,5 @@
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react";
+"use client";
+import { Calendar, Home, Inbox, LogOut, Search, Settings } from "lucide-react";
 
 import {
   Sidebar,
@@ -12,6 +13,9 @@ import {
 } from "@/components/ui/sidebar";
 import Link from "next/link";
 import SidebarChangeProfile from "@/components/dashboard/SidebarChangeProfile";
+import { Button } from "../ui/button";
+import SidebarBottomUserControls from "./SidebarBottomUserControls";
+import { useSession } from "@/lib/auth-client";
 
 // Menu items.
 const overviewMenu = [
@@ -42,7 +46,7 @@ const settingsMenu = [
 
 export function AppSidebar() {
   return (
-    <Sidebar className="p-2">
+    <Sidebar className="p-2 flex flex-col justify-between">
       <SidebarContent>
         <SidebarGroup>
           <div className="border-b p-4 flex items-center justify-center font-bold pt-2">
@@ -83,6 +87,9 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <div className="p-4 border-t">
+        <SidebarBottomUserControls />
+      </div>
     </Sidebar>
   );
 }

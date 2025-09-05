@@ -16,13 +16,17 @@ const LoginForm = () => {
     const res = await authClient.signIn.email({
       email,
       password,
+      callbackURL: "/dashboard",
     });
     if (res.error) alert(res.error.message);
     else console.log("Logged in", res.data);
   }
 
   async function handleGoogleLogin() {
-    await authClient.signIn.social({ provider: "google" });
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/dashboard",
+    });
   }
 
   return (

@@ -9,8 +9,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ChevronsUpDown, Home, PlusCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useSession } from "@/lib/auth-client";
 
 const SidebarChangeProfile = () => {
+  const { data: session } = useSession();
   return (
     <div className="my-4">
       <DropdownMenu>
@@ -25,7 +27,13 @@ const SidebarChangeProfile = () => {
                 />
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
-              <span className="text-sm font-medium">John Doe</span>
+
+              <div>
+                <span className="text-sm font-medium">
+                  {session?.user?.name}
+                </span>
+                <p className="text-xs text-muted-foreground">Personal</p>
+              </div>
             </div>
 
             {/* Right Section */}
@@ -40,7 +48,7 @@ const SidebarChangeProfile = () => {
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <PlusCircle className="text-blue-500" />
-            <span className="text-blue-500">Add New</span>
+            <span className="text-blue-500">Add Profile</span>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
